@@ -45,7 +45,7 @@ TWSNMP FKのPING画面は、ネットワーク診断の基本ツールとして�
 - **回線予測**: パケットサイズ変化による応答時間から回線速度を予測。
 - **経路分析**: 経路上にあるノードの位置を表示（GeoIP DBが必要）。
 
-![](/images/twsnmpfk/2023-12-01_06-36-33.png)
+![](/images/twsnmpfk/map_ping_ping_histogram.png)
 
 ## MIBブラウザー (v2.5.0)
 
