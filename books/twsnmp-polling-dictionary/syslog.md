@@ -30,7 +30,10 @@ Syslogに含まれる **PRI (Priority)** 値には、ファシリティとセベ
 
 ---
 
-## Syslog レポート機能
+## Syslog レポート機能 (TWSNMP FC 専用)
+
+> [!NOTE]
+> **製品間の対応差異**: `user`, `device`, `flow`, `state` のレポート系モードは **TWSNMP FC 専用**です。TWSNMP FK / TWSNMP NEO にはこれらのモードはありません。
 
 Syslogメッセージから特定の情報（ユーザー、デバイス、通信フロー）を自動的に抽出し、TWSNMP内部のレポートシステムへ登録します。
 
@@ -52,7 +55,10 @@ Syslogメッセージから特定の情報（ユーザー、デバイス、通�
 
 ## Sigma脅威検知・コンプライアンス監査 (Sigma Mode)
 
-受信したSyslogストリームに対して、オープンソースの標準脅威検知ルール [SIGMA](https://sigmahq.io/) エンジンを実行し、サイバー攻撃や不正侵入、セキュリティ監査違反をリアルタイムに検知する高度なモードです（v2.4.0〜）。
+> [!NOTE]
+> **対応バージョン**: TWSNMP FK（v2.4.0〜）/ TWSNMP NEO で利用可能です。**TWSNMP FC は未対応**です。
+
+受信したSyslogストリームに対して、オープンソースの標準脅威検知ルール [SIGMA](https://sigmahq.io/) エンジンを実行し、サイバー攻撃や不正侵入、セキュリティ監査違反をリアルタイムに検知する高度なモードです。
 
 ### 1. 概要
 TWSNMP FKには、Linux認証（SSH/Sudo等）、Windowsイベント、ネットワーク脅威、Webアクセスログ用など **11種類・合計75ルールの厳選ルールパック** がバイナリに標準組み込みされています。外部のルールファイルを配置することなく、Syslogポーリングで `sigma` モードを選択するだけで即座に脅威検知を開始できます。
@@ -91,4 +97,19 @@ TWSNMP FKには、Linux認証（SSH/Sudo等）、Windowsイベント、ネット
 
 #### いずれかの脅威検知またはコンプライアンス違反があればアラート
 - **スクリプト**: `count == 0 && compliance == 0`
+
+---
+
+## twagentneo エージェント脅威・FIM・SCA監視 (`twagent` モード：TWSNMP NEO 専用)
+
+> [!NOTE]
+> **対応バージョン**: **TWSNMP NEO 専用**です（TWSNMP FK / TWSNMP FC は未対応）。
+
+`twagentneo` エージェントが送信する RFC 5424 Syslog（構造化データ `twsnmpneo@17862`）を解析し、AI認定脅威、コンプライアンス違反、ファイル改ざん検知（FIM）、構成監査（SCA）の検知件数を監視します。
+
+### ポーリング設定・取得結果
+- **種別**: `syslog`
+- **モード**: `twagent`
+- **主な取得変数**: `threatCount`（AI認定脅威数）, `compCount`（コンプライアンス違反数）, `fimCount`（FIM改ざん検知数）, `scaCount`（SCA構成監査検知数）
+- **スクリプト例**: `threatCount == 0 && compCount == 0 && fimCount == 0 && scaCount == 0`
 

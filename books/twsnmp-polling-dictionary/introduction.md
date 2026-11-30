@@ -3,7 +3,7 @@ title: "ポーリング設定の基本"
 ---
 # ポーリング設定の基本
 
-TWSNMP FC および TWSNMP FK における、ポーリング設定の基本的な操作と画面の入力項目について解説します。
+TWSNMP FK、TWSNMP NEO および TWSNMP FC における、ポーリング設定の基本的な操作と画面の入力項目、ならびに製品間の主な対応差異について解説します。
 
 ## 1. ポーリング設定画面の開き方
 
@@ -27,6 +27,20 @@ TWSNMP FC および TWSNMP FK における、ポーリング設定の基本的�
 
 #### ポーリング設定画面
 ![TWSNMP FK ポーリング設定](/images/books/twsnmp-polling-dictionary/TWSNMPFK_POLLING_EDIT.png)
+
+### TWSNMP NEO
+
+#### ポーリングリスト画面
+![TWSNMP NEO ポーリングリスト](/images/books/twsnmp-polling-dictionary/TWSNMPNEO_POLLING_LIST.png)
+
+#### ポーリング設定画面
+![TWSNMP NEO ポーリング設定](/images/books/twsnmp-polling-dictionary/TWSNMPNEO_POLLING_EDIT.png)
+
+TWSNMP NEO では、Web UI 上のポーリング一覧画面およびノード詳細画面からポーリングの追加・編集を行います。
+
+- **ポーリング作成・編集ダイアログ**: 名前、対象ノード、種別、モード、障害レベル、ログモード、パラメータ、ポーリング間隔・タイムアウト・リトライ、フィルター、抽出、JavaScript 判定スクリプト、障害時／復帰時アクション（`wol`, `mail`, `webhook`, `wait`, `cmd`）、MQTT 連携設定を1つのモーダル画面で設定できます。
+- **テンプレートからの追加**: 定義済みテンプレート一覧（`PollingTemplateDialog`）から監視目的に合ったポーリングを選択して素早く追加できます。
+- **異常検知・AI連携**: ログモードで「異常検知」を選択すると、TWSNMP FK と同様に8種類のアルゴリズム（Isolation Forest、Z-Score、LOF、k-NN、マハラノビス距離、ホテリング理論、Autoencoder、LSTM）およびベクトル化する変数名を指定できます。また、スクリプト欄には自然言語から判定コードを生成する **`[AIスクリプト生成]`** ボタンも用意されています。
 
 > [!IMPORTANT]
 > 各ポーリング種別の詳細な解説記事（01以降）では、設定画面のスクリーンショットは省略し、ポーリング結果（グラフや状態）のサンプル画像のみを掲載しています。設定画面のUIはこの記事を参考にしてください。
@@ -78,9 +92,9 @@ TWSNMP FC および TWSNMP FK における、ポーリング設定の基本的�
 
 ## 3. AIアシストによるポーリング自動生成
 
-TWSNMP FK（v2.4.0〜）では、ポーリング編集ダイアログに **`[AIアシスト]` ボタン** が新設されました（内蔵AI `tensai` または外部LLMと連携）。
+TWSNMP FK（v2.4.0〜）および TWSNMP NEO では、ポーリング編集ダイアログに **`[AIアシスト]` ボタン** が搭載されています（内蔵AIまたは外部LLMと連携）。
 
-![AIアシストポーリング作成](/images/books/twsnmpfk-manual/ai_polling_assist.png)
+![AIアシストポーリング作成](/images/books/twsnmp-polling-dictionary/ai_polling_assist.png)
 
 1. ポーリング追加画面で `[AIアシスト]` ボタンをクリックします。
 2. 「監視したい内容」を自然言語で入力します。
@@ -88,4 +102,28 @@ TWSNMP FK（v2.4.0〜）では、ポーリング編集ダイアログに **`[AI�
    - 例: `パケットロスが5%を超えたら検知するSmokeping監視を作成して`
    - 例: `STUNサーバーを使ってグローバルIPの変化を監視したい`
 3. AIが対象ノードの情報（IPアドレス、対応プロトコル、OS種別等）を考慮し、**最適な種別、モード、パラメータ、JavaScript判定スクリプト** を自動的に推論・生成して各フィールドへ自動入力してくれます。
+
+---
+
+## 4. TWSNMP FK / Neo / FC の対応差異サマリー
+
+基本となるポーリング種別（`ping`, `tcp`, `tls`, `http`, `dns`, `ntp`, `snmp`, `syslog`, `trap`, `netflow`, `arplog`, `cmd`, `ssh`, `mqtt`, `gnmi`, `lxi`, `email`, `pihole`, `monitor`, `twlogeye`, `twsnmp`）は3製品で共通して利用できますが、以下の機能・種別・モードには製品間で違いがあります。
+
+| 機能 / 種別・モード | TWSNMP FK | TWSNMP NEO | TWSNMP FC |
+| :--- | :---: | :---: | :---: |
+| **`otel` (OpenTelemetry 監視)** | ○ | ○ | × |
+| **`env` (地球環境・防災・宇宙天気監視)** | ○ | ○ | × |
+| **`stun` (STUN グローバルIP監視)** | ○ | ○ | × |
+| **`ping` (`smoke` モード / Smokeping)** | ○ | ○ | × |
+| **`http` (`llm/openai`, `llm/ollama`)** | ○ | ○ | × |
+| **`syslog` (`sigma` モード)** | ○ | ○ | × |
+| **`twlogeye` (`report.mqtt`, `report.otel`)** | ○ | ○ | × |
+| **`tls` (`cert` モード)** | × (専用画面) | ○ | × (専用画面) |
+| **`mqtt` / `syslog` / `trap` (`twagent` モード)** | × | ○ | × |
+| **`vmware` (VMware 監視)** | × | × | ○ |
+| **`report` (レポートスコア監視)** | × | △ (互換枠のみ) | ○ |
+| **`netflow` の別名種別 `ipfix`** | × | × | ○ |
+| **JS関数 `saveReport`** | × | △ (互換実装) | ○ |
+| **JS変数 `interval` / `iterval`** | `iterval` | `interval` / `iterval` | `iterval` |
+| **AIアシストによるポーリング生成** | ○ | ○ | × |
 

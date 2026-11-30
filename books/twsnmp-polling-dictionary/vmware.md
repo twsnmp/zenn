@@ -3,6 +3,9 @@ title: "VMware 監視"
 ---
 # VMware 監視
 
+> [!NOTE]
+> **製品間の対応差異**: `vmware` 種別は **TWSNMP FC 専用機能**です。TWSNMP FK および TWSNMP NEO は未対応です。
+
 ESXiホストやvCenterと連携し、仮想環境のリソース使用状況や稼働状態を監視します。
 
 ## 1. 概要

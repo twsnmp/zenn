@@ -10,6 +10,7 @@ MQTT監視は、IoTデバイスなどで広く使われているMQTTブローカ
 - **種別**: `mqtt`
 - **モード**: 
     - `connect`: ブローカーへの接続確認。
+    - `twagent`: `twagentneo` エージェントの死活・リソース・トラフィック・AI脅威・SCAを監視。（**TWSNMP NEO 専用**、FK / FC は未対応）
     - それ以外 (通常は `subscribe`): メッセージの受信待ち。受信したメッセージを検証します。
 - **パラメータ**: 
     - `ブローカーURL`: (例: `tcp://192.168.1.1:1883`, `ssl://mqtt.example.com:8883`)
@@ -44,3 +45,9 @@ MQTT監視は、IoTデバイスなどで広く使われているMQTTブローカ
 - **ブローカー生存確認**: `connect` モードでブローカーが稼働しているか監視。
 - **センサーデータの検証**: `subscribe` モードでトピックを監視し、温度が一定以上になったら異常とする。
 - **デバイス死活監視**: デバイスが定期的に送信するトピックを監視（LWTなど）。
+- **`twagentneo` 監視（TWSNMP NEO 専用）**: パラメータに `local`（内蔵ブローカー等）を指定し、以下のトピックとスクリプトでエージェントを統合監視できます。
+  - 死活監視（`twsnmpneo/agent/+/status`）: `status == 'online' && ageSec < 600`
+  - リソース監視（`twsnmpneo/agent/+/metrics`）: `cpu_percent < 90.0 && mem_percent < 90.0 && disk_used_percent < 95.0`
+  - NICトラフィック監視（`twsnmpneo/agent/+/interface`）: `errors < 10.0`
+  - AI脅威・FIM監視（`twsnmpneo/agent/+/alert`）: `threatCount == 0 && compCount == 0 && fimCount == 0 && scaCount == 0`
+  - 構成監査(SCA)監視（`twsnmpneo/agent/+/sca`）: `scaCount == 0`

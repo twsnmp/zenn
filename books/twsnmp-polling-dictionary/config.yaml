@@ -1,5 +1,5 @@
 title: "TWSNMPポーリング辞典"
-summary: "TWSNMP FC/FKでサポートされている全てのポーリング設定と活用方法を網羅した実践的なガイドブックです。"
+summary: "TWSNMP FK/NEO/FCでサポートされている全てのポーリング設定と活用方法を網羅した実践的なガイドブックです。"
 topics: ["twsnmp", "monitoring", "snmp", "network"]
 published: true
 price: 0
@@ -28,6 +28,8 @@ chapters:
   - pihole
   - monitor
   - twlogeye
+  - otel
+  - env
   - vmware
   - report
   - command

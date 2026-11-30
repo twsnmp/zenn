@@ -11,6 +11,7 @@ title: "TwLogEye 統合監視"
 - **種別**: `twlogeye`
 - **モード**: 監視対象のレポート種別または通知レベルを指定します。
     - レポート系: `report.syslog`, `report.trap` (または `report.snmptrap`), `report.netflow`, `report.winevent`, `report.anomaly`
+    - レポート系（**FK / Neo 対応、FC 未対応**）: `report.mqtt`, `report.otel`
     - 通知系: TwLogEyeの通知レベル（`high`, `medium`, `low`, `info`, `none`）
 - **パラメータ**: TwLogEye의 gRPCサーバーのポート番号を指定します（デフォルト: `8081`）。
 - **フィルター**: 通知系（Notify）モードの場合、ログメッセージを絞り込むための正規表現を指定できます。
@@ -53,6 +54,21 @@ title: "TwLogEye 統合監視"
 ### 異常検知レポート (`report.anomaly`)
 TwLogEyeで定義された各異常検知タイプのスコアが変数名として提供されます。
 - `<Type>_Score`: 各タイプの異常スコア（例: `syslog_Score`, `netflow_Score` など）
+
+### MQTTレポート (`report.mqtt`：FK / Neo のみ)
+- `count`: MQTT メッセージ件数
+- `types`: MQTT トピック/種別数
+
+### OpenTelemetryレポート (`report.otel`：FK / Neo のみ)
+- `errors`: エラー件数
+- `warns`: 警告件数
+- `normal`: 正常件数
+- `types`: 種別数
+- `errTypes`: エラー種別数
+- `hosts`: ホスト関連件数
+- `traceIDs`: トレースID数
+- `traceCount`: トレース件数
+- `metricCount`: メトリクス件数
 
 ### 通知 (`high`, `medium` 等)
 - `count`: 前回の実行以降に発生した指定レベルの通知件数
