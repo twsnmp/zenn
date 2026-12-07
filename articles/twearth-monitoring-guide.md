@@ -118,3 +118,5 @@ TWSNMPシリーズの地球環境モニタリング＆分析アプリ **[twearth
 * **組み込みローカル LLM（`tensai`）＆ ローカル MCP サーバー（25ツール）**: 外部にデータを出さずに AI へ質問したり、Claude や Antigravity 等の AI エージェントから `twearth` のデータや分析エンジンを直接操作する
 
 ぜひ後編もあわせてご覧ください。
+
+https://zenn.dev/twsnmp/articles/twearth-analysis-ai-guide

@@ -10,7 +10,9 @@ published: true
 
 APIキー・ユーザー登録不要で使える、TWSNMPシリーズの地球環境モニタリング＆分析アプリ **[twearth（TWSNMP Earth）](https://github.com/twsnmp/twearth)** の解説、後編です。
 
-前編では、地図上のリアルタイム可視化や多拠点気象、総観/宇宙天気、地震・火山などの災害監視についてご紹介しました。後編では、`bbolt` にローカル蓄積されたデータやオープン統計データを活用する**「統計的相関分析」「15軸の自治体ランキング」「組み込みローカルLLM（`tensai`）＆ローカルMCPサーバー連携」**に焦点を当て、具体的な活用例とともに解説します。
+[前編](https://zenn.dev/twsnmp/articles/twearth-monitoring-guide)では、地図上のリアルタイム可視化や多拠点気象、総観/宇宙天気、地震・火山などの災害監視についてご紹介しました。後編では、`bbolt` にローカル蓄積されたデータやオープン統計データを活用する**「統計的相関分析」「15軸の自治体ランキング」「組み込みローカルLLM（`tensai`）＆ローカルMCPサーバー連携」**に焦点を当て、具体的な活用例とともに解説します。
+
+https://zenn.dev/twsnmp/articles/twearth-monitoring-guide
 
 ---
 
