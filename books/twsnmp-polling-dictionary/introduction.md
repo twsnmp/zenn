@@ -87,6 +87,8 @@ TWSNMP NEO では、Web UI 上のポーリング一覧画面およびノード�
   - ポーリングで取得した測定値を外部のMQTTブローカーにリアルタイムパブリッシュして他システムと連携するための設定です。
 - **説明 (Description)**
   - このポーリングの目的や運用上のメモを自由に記述できる備忘録フィールドです。
+- **障害許容(秒) / 復旧許容(秒)**（TWSNMP FK v2.9.0〜）
+  - 障害状態または正常状態が指定秒数（0〜86400秒）以上継続した場合にのみ状態遷移させる許容時間（`FailTolerance` / `RepairTolerance`）です。一時的な揺らぎによる誤報（フラッピング）を抑制します。
 
 ---
 
@@ -118,6 +120,7 @@ TWSNMP FK（v2.4.0〜）および TWSNMP NEO では、ポーリング編集ダ�
 | **`http` (`llm/openai`, `llm/ollama`)** | ○ | ○ | × |
 | **`syslog` (`sigma` モード)** | ○ | ○ | × |
 | **`twlogeye` (`report.mqtt`, `report.otel`)** | ○ | ○ | × |
+| **`tls` (`pqc` モード / 耐量子暗号確認)** | ○ (v2.9.0〜) | × | × |
 | **`tls` (`cert` モード)** | × (専用画面) | ○ | × (専用画面) |
 | **`mqtt` / `syslog` / `trap` (`twagent` モード)** | × | ○ | × |
 | **`vmware` (VMware 監視)** | × | × | ○ |
@@ -125,5 +128,6 @@ TWSNMP FK（v2.4.0〜）および TWSNMP NEO では、ポーリング編集ダ�
 | **`netflow` の別名種別 `ipfix`** | × | × | ○ |
 | **JS関数 `saveReport`** | × | △ (互換実装) | ○ |
 | **JS変数 `interval` / `iterval`** | `iterval` | `interval` / `iterval` | `iterval` |
+| **障害許容・復旧許容時間 (`FailTolerance` / `RepairTolerance`)** | ○ (v2.9.0〜) | × | × |
 | **AIアシストによるポーリング生成** | ○ | ○ | × |
 

@@ -99,3 +99,19 @@ TWSNMPは、対象機器がサポートしていれば自動的に **64ビット
 - **`bytes`**: 受信総バイト数（差分） (単位: bytes)
 - **`outBytes`**: 送信総バイト数（差分） (単位: bytes)
 - **`erros`**: 受信エラー総数（差分） (単位: packets)
+
+---
+
+## Cisco Wi-Fi・内部温度・モバイル回線テンプレート (TWSNMP FK v2.9.0〜)
+
+TWSNMP FK v2.9.0 では、無線LAN・機器温度・セルラー回線監視向けの組み込み SNMP テンプレートが追加され、**障害許容時間（`FailTolerance`）**／**復旧許容時間（`RepairTolerance`）**と組み合わせた誤報抑制の設定例としても活用できます。
+
+| テンプレート名 | モード | 主なパラメータ / MIB | 判定スクリプト例 | 許容時間設定 |
+| --- | --- | --- | --- | --- |
+| Cisco WLC Wi-Fi クライアント過負荷監視 | `get` | `bsnDot11EssNumberOfMobileStations.1` (`AIRESPACE-WIRELESS-MIB`) | `bsnDot11EssNumberOfMobileStations < 50` | 障害許容 300秒 / 復旧許容 120秒 |
+| Cisco WLC Wi-Fi クライアントゼロ検知（サイレント障害） | `get` | `bsnDot11EssNumberOfMobileStations.1` (`AIRESPACE-WIRELESS-MIB`) | `bsnDot11EssNumberOfMobileStations > 0` | 障害許容 1800秒 |
+| Cisco 機器内部温度監視 | `stats` | `ciscoEnvMonTemperatureStatusValue` (`CISCO-ENVMON-MIB`) | `avg < 65` | 障害許容 180秒 |
+| モバイル回線 (LTE/5G) 電波品質監視 | `get` | `c3gCurrentGsmRssi.1` (Cisco WAN 3G/LTE MIB) | `c3gCurrentGsmRssi > -115` | 障害許容 300秒 / 復旧許容 120秒 |
+
+> [!NOTE]
+> TWSNMP FK v2.10.0 では `mib.txt` の Cisco EnvMon MIB OID が修正されています。
